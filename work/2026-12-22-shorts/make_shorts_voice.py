@@ -42,7 +42,7 @@ def main(frames_dir, narr_json, bgm, out, voice=None):
     for i, line in enumerate(lines):
         mp3 = tmp / f"v{i:02d}.mp3"
         asyncio.run(tts(line, voice, rate, mp3))
-        d = duration(mp3) + (0.6 if i < len(lines) - 1 else 1.5)
+        d = duration(mp3) + (narr.get("gap", 0.6) if i < len(lines) - 1 else 1.5)
         wav = tmp / f"s{i:02d}.wav"
         subprocess.run([ff(), "-y", "-loglevel", "error", "-i", str(mp3), "-af", f"adelay=200|200,apad",
                         "-t", f"{d:.3f}", "-ar", "44100", "-ac", "2", str(wav)], check=True)
